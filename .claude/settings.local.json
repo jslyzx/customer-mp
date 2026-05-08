@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(powershell.exe:*)",
+      "Bash(powershell:*)",
+      "Bash(cmd /c:*)",
+      "Bash(python3:*)",
+      "Bash(python:*)",
+      "Bash(xxd:*)",
+      "Bash(node --version:*)",
+      "Bash(node:*)",
+      "Bash(cmd.exe /c:*)",
+      "Bash(echo:*)",
+      "Bash(/tmp/fix_phone.py:*)",
+      "Bash(/tmp/do_replace2.py:*)",
+      "Bash(/tmp/debug_file.py << 'PYEOF'\nfile_path = r'E:\\\\OneDrive\\\\君实\\\\demos\\\\customer-mp\\\\src\\\\pages\\\\upload-docs\\\\index.vue'\n\nwith open\\(file_path, 'r', encoding='utf-8'\\) as f:\n    content = f.read\\(\\)\n\nlines = content.split\\('\\\\r\\\\n'\\)\nprint\\(f\"Total lines: {len\\(lines\\)}\"\\)\nprint\\(f\"Line endings: CRLF count={content.count\\(chr\\(13\\)+chr\\(10\\)\\)}, LF only={content.count\\(chr\\(10\\)\\) - content.count\\(chr\\(13\\)+chr\\(10\\)\\)}\"\\)\n\n# Search for phone-related content\nfor i, line in enumerate\\(lines\\):\n    if 'phone' in line.lower\\(\\) or '\\\\u624b\\\\u673a' in line or 'border-b' in line:\n        print\\(f\"Line {i+1}: {repr\\(line[:100]\\)}\"\\)\nPYEOF)",
+      "Bash(/tmp/do_replace3.py:*)",
+      "Bash(/tmp/do_replace4.py:*)",
+      "Bash(/tmp/verify.py:*)",
+      "Bash(pnpm dev:mp-weixin)",
+      "Bash(findstr:*)",
+      "Bash(pnpm info:*)",
+      "Bash(pnpm update:*)",
+      "Bash(timeout /t 8)",
+      "Bash(/tmp/fix_docs.ps1:*)",
+      "Bash(/tmp/verify.ps1 << 'PSEOF'\n$f = Get-Item 'E:\\\\OneDrive\\\\*\\\\demos\\\\customer-mp\\\\src\\\\pages\\\\upload-docs\\\\index.vue'\n$content = [System.IO.File]::ReadAllText\\($f.FullName, [System.Text.Encoding]::UTF8\\)\n$lines = $content -split \"`n\"\n$lines[12..18] | ForEach-Object { Write-Host $_ }\nPSEOF)",
+      "Bash(/tmp/verify2.ps1:*)",
+      "Bash(del:*)"
+    ]
+  }
+}
