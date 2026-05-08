@@ -4,7 +4,7 @@
  * @LastEditTime: 2026-04-08 18:36:24
  * @LastEditors: weisheng
  * @Description:
- * @FilePath: /wot-starter/src/components/GlobalDialog.vue
+ * @FilePath: /customer-mp/src/components/GlobalDialog.vue
  * 记得注释
 -->
 <script lang="ts" setup>

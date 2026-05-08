@@ -143,19 +143,26 @@ function getDiffDays(dateStr: string) {
       <!-- 管理进度 (已完成建档时显示) -->
       <view v-if="status.isCompleted && !info.isExited" class="mb-6">
         <!-- 快捷上报入口 -->
-        <view class="grid grid-cols-2 gap-3 mb-4">
-          <view class="bg-white rounded-4 p-4 flex items-center gap-3 shadow-sm active:bg-gray-50" @click="router.push({ name: 'report-status' })">
-            <view class="w-11 h-11 rounded-3 bg-blue-50 flex items-center justify-center text-6 flex-shrink-0">💊</view>
+        <view class="grid grid-cols-3 gap-3 mb-4">
+          <view class="bg-white rounded-4 px-2 py-4 flex flex-col items-center gap-2 shadow-sm active:bg-gray-50 text-center" @click="router.push({ name: 'report-status' })">
+            <view class="w-10 h-10 rounded-3 bg-blue-50 flex items-center justify-center text-5.5">💊</view>
             <view>
-              <text class="block text-3.8 font-bold text-gray-800">用药状态</text>
-              <text class="text-2.5 text-gray-400 mt-0.5">主动上报近况</text>
+              <text class="block text-3.3 font-bold text-gray-800">用药状态</text>
+              <text class="block text-2.5 text-gray-400 mt-0.5">主动上报</text>
             </view>
           </view>
-          <view class="bg-white rounded-4 p-4 flex items-center gap-3 shadow-sm active:bg-gray-50" @click="router.push({ name: 'report-symptoms' })">
-            <view class="w-11 h-11 rounded-3 bg-red-50 flex items-center justify-center text-6 flex-shrink-0">🤮</view>
+          <view class="bg-white rounded-4 px-2 py-4 flex flex-col items-center gap-2 shadow-sm active:bg-gray-50 text-center" @click="router.push({ name: 'report-symptoms' })">
+            <view class="w-10 h-10 rounded-3 bg-red-50 flex items-center justify-center text-5.5">🤮</view>
             <view>
-              <text class="block text-3.8 font-bold text-gray-800">不适上报</text>
-              <text class="text-2.5 text-gray-400 mt-0.5">记录身体反应</text>
+              <text class="block text-3.3 font-bold text-gray-800">不适上报</text>
+              <text class="block text-2.5 text-gray-400 mt-0.5">记录反应</text>
+            </view>
+          </view>
+          <view class="bg-white rounded-4 px-2 py-4 flex flex-col items-center gap-2 shadow-sm active:bg-gray-50 text-center" @click="router.push({ name: 'report-material' })">
+            <view class="w-10 h-10 rounded-3 bg-green-50 flex items-center justify-center text-5.5">📄</view>
+            <view>
+              <text class="block text-3.3 font-bold text-gray-800">资料上传</text>
+              <text class="block text-2.5 text-gray-400 mt-0.5">化验单等</text>
             </view>
           </view>
         </view>

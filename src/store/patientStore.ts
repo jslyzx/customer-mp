@@ -20,6 +20,8 @@ export interface PatientInfo {
   stage?: string
   diagnosisDate?: string
   address?: string
+  followupPreference?: 'phone' | 'wechat'
+  treatmentStage?: string
   disease?: string
   hospital?: string
   medication?: string
@@ -43,11 +45,21 @@ export interface PatientInfo {
   medicationReports?: any[]
   symptomReports?: any[]
   complaints?: any[]
+  materialUploads?: MaterialUpload[]
   followUpPlan?: {
     medication: string
     tasks: any[]
   }
   favorites?: number[]
+}
+
+export interface MaterialUpload {
+  id: number
+  type: string
+  title: string
+  remark?: string
+  files: string[]
+  createdAt: string
 }
 
 export const usePatientStore = defineStore('patient', () => {
@@ -69,6 +81,23 @@ export const usePatientStore = defineStore('patient', () => {
     else
       favs.push(id)
     info.value = { ...info.value, favorites: favs }
+  }
+
+  function isFavorite(id: number) {
+    return (info.value.favorites || []).includes(id)
+  }
+
+  function addMaterialUpload(upload: Omit<MaterialUpload, 'id' | 'createdAt'>) {
+    const record: MaterialUpload = {
+      ...upload,
+      id: Date.now(),
+      createdAt: new Date().toISOString(),
+    }
+    info.value = {
+      ...info.value,
+      materialUploads: [record, ...(info.value.materialUploads || [])],
+    }
+    return record
   }
 
   const status = computed(() => {
@@ -126,5 +155,5 @@ export const usePatientStore = defineStore('patient', () => {
     return plan
   }
 
-  return { info, status, update, logout, toggleFavorite, isFavorite, generatePlan }
+  return { info, status, update, logout, toggleFavorite, isFavorite, addMaterialUpload, generatePlan }
 })

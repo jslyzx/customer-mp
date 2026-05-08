@@ -10,9 +10,17 @@ const patientStore = usePatientStore()
 const toast = useGlobalToast()
 
 const isEdit = computed(() => !!patientStore.info.hasProfile)
-const form = ref({ diagnosis: '', diagnosisDate: '', stage: '', address: '' })
-const diagnosisOptions = ['肺癌', '黑色素瘤', '鼻咽癌', '胃癌', '其他']
+const form = ref({
+  diagnosis: '',
+  diagnosisDate: '',
+  stage: '',
+  address: '',
+  followupPreference: 'phone' as 'phone' | 'wechat',
+  treatmentStage: '阶段一',
+})
+const diagnosisOptions = ['非小细胞肺癌', '黑色素瘤', '鼻咽癌', '胃腺癌/胃食管结合部腺癌', '其他恶性肿瘤']
 const stages = ['I期', 'II期', 'III期', 'IV期']
+const treatmentStages = ['阶段一', '阶段二', '阶段三']
 const showPicker = ref(false)
 const submitting = ref(false)
 
@@ -22,6 +30,8 @@ onMounted(() => {
     form.value.diagnosisDate = patientStore.info.diagnosisDate || ''
     form.value.stage = patientStore.info.stage || ''
     form.value.address = patientStore.info.address || ''
+    form.value.followupPreference = patientStore.info.followupPreference || 'phone'
+    form.value.treatmentStage = patientStore.info.treatmentStage || '阶段一'
   }
 })
 
@@ -91,9 +101,44 @@ async function handleSubmit() {
         </view>
       </view>
 
-      <view>
+      <view class="mb-5">
         <text class="block text-3.5 font-medium text-gray-700 mb-2">居住地址</text>
         <wd-input v-model="form.address" placeholder="请输入居住地址" />
+      </view>
+
+      <view class="mb-5">
+        <text class="block text-3.5 font-medium text-gray-700 mb-3">随访方式偏好</text>
+        <view class="grid grid-cols-2 gap-3">
+          <view
+            class="rounded-3 border py-3 text-center"
+            :class="form.followupPreference === 'phone' ? 'border-blue-500 bg-blue-50 text-blue-600 font-bold' : 'border-gray-200 text-gray-500'"
+            @click="form.followupPreference = 'phone'"
+          >
+            电话
+          </view>
+          <view
+            class="rounded-3 border py-3 text-center"
+            :class="form.followupPreference === 'wechat' ? 'border-blue-500 bg-blue-50 text-blue-600 font-bold' : 'border-gray-200 text-gray-500'"
+            @click="form.followupPreference = 'wechat'"
+          >
+            微信
+          </view>
+        </view>
+      </view>
+
+      <view>
+        <text class="block text-3.5 font-medium text-gray-700 mb-3">当前治疗阶段</text>
+        <view class="grid grid-cols-3 gap-3">
+          <view
+            v-for="item in treatmentStages"
+            :key="item"
+            class="rounded-3 border py-3 text-center text-3.2"
+            :class="form.treatmentStage === item ? 'border-blue-500 bg-blue-50 text-blue-600 font-bold' : 'border-gray-200 text-gray-500'"
+            @click="form.treatmentStage = item"
+          >
+            {{ item }}
+          </view>
+        </view>
       </view>
     </view>
 

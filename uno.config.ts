@@ -4,7 +4,7 @@
  * @LastEditTime: 2026-04-13 18:44:19
  * @LastEditors: weisheng
  * @Description:
- * @FilePath: /wot-starter/uno.config.ts
+ * @FilePath: /customer-mp/uno.config.ts
  * 记得注释
  */
 import { presetUni } from '@uni-helper/unocss-preset-uni'

@@ -42,6 +42,7 @@ export default defineMock({
   '[POST]/mock/patient/register': () => ({ success: true }),
   '[POST]/mock/patient/ocr': ({ data }: any) => ({ success: true, result: ocrResults[data?.type] || {} }),
   '[POST]/mock/patient/upload-docs': () => ({ success: true }),
+  '[POST]/mock/patient/material': () => ({ success: true }),
   '[POST]/mock/patient/get-phone-number': () => ({ success: true, phone: '13812346789' }),
   '[POST]/mock/patient/profile': () => ({ success: true }),
   '[POST]/mock/patient/consent': () => ({ success: true }),

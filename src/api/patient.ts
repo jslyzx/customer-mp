@@ -11,6 +11,7 @@ export const patientApi = {
   ocr: (type: string, filePath: string) =>
     alovaInstance.Post(`${BASE}/patient/ocr`, { type, filePath }),
   uploadDocs: (data: any) => alovaInstance.Post(`${BASE}/patient/upload-docs`, data),
+  uploadMaterial: (data: any) => alovaInstance.Post(`${BASE}/patient/material`, data),
   saveProfile: (data: any) => alovaInstance.Post(`${BASE}/patient/profile`, data),
   submitConsent: (data: any) => alovaInstance.Post(`${BASE}/patient/consent`, data),
   submitComplaint: (data: any) => alovaInstance.Post(`${BASE}/patient/complaint`, data),

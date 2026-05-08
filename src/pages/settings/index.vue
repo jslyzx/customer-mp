@@ -130,7 +130,8 @@ function handleExitProject() {
     </view>
 
     <view class="text-center py-4">
-      <text class="text-3 text-gray-400">患者管理中心 v1.0.0</text>
+      <text class="text-3 text-gray-400">君实生物患者管理项目 v1.0.4</text>
+      <text class="block text-2.8 text-gray-300 mt-1">始终守护您的生命健康</text>
     </view>
   </view>
 </template>
