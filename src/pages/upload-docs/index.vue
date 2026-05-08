@@ -11,7 +11,8 @@ const patientStore = usePatientStore()
 const toast = useGlobalToast()
 
 const docs = ref([
-  { key: 'idcard',       label: '身份证正面', icon: 'idcard',     iconColor: '#3B82F6', iconBg: '#E6F0FF', required: true,  uploaded: false, filePath: '' },
+  { key: 'idcard-front', label: '身份证正面', icon: 'idcard',     iconColor: '#3B82F6', iconBg: '#E6F0FF', required: true,  uploaded: false, filePath: '' },
+  { key: 'idcard-back',  label: '身份证反面', icon: 'idcard',     iconColor: '#0EA5E9', iconBg: '#E0F2FE', required: true,  uploaded: false, filePath: '' },
   { key: 'diagnosis',    label: '诊断证明',   icon: 'file',       iconColor: '#F97316', iconBg: '#FFF2E6', required: true,  uploaded: false, filePath: '' },
   { key: 'prescription', label: '处方单',     icon: 'experiment', iconColor: '#22C55E', iconBg: '#E8F8E8', required: false, uploaded: false, filePath: '' },
   { key: 'consent',      label: '知情同意书', icon: 'stamp',      iconColor: '#A855F7', iconBg: '#F3E8FF', required: true,  uploaded: false, filePath: '' },
@@ -20,7 +21,20 @@ const docs = ref([
 const consentPages = ref<string[]>([])
 const ocrLoading = ref(false)
 const ocrVisible = ref(false)
-const form = ref({ name: '', idCard: '', gender: '', birthDate: '', disease: '', stage: '', hospital: '', medication: '', phone: '' })
+const form = ref({
+  name: '',
+  idCard: '',
+  gender: '',
+  birthDate: '',
+  disease: '',
+  stage: '',
+  hospital: '',
+  medication: '',
+  phone: '',
+  followupPreference: 'phone' as 'phone' | 'wechat',
+  treatmentStage: '阶段一',
+})
+const treatmentStages = ['阶段一', '阶段二', '阶段三']
 const phoneAuthorized = ref(false)
 const viewerVisible = ref(false)
 const viewerImages = ref<string[]>([])
@@ -30,6 +44,16 @@ const submitting = ref(false)
 onMounted(() => {
   const info = patientStore.info
   if (info.phone) { form.value.phone = info.phone; phoneAuthorized.value = true }
+  if (info.name) form.value.name = info.name
+  if (info.idCard) form.value.idCard = info.idCard
+  if (info.gender) form.value.gender = info.gender
+  if (info.birthDate) form.value.birthDate = info.birthDate
+  if (info.disease || info.diagnosis) form.value.disease = info.disease || info.diagnosis || ''
+  if (info.stage) form.value.stage = info.stage
+  if (info.hospital) form.value.hospital = info.hospital
+  if (info.medication) form.value.medication = info.medication
+  if (info.followupPreference) form.value.followupPreference = info.followupPreference
+  if (info.treatmentStage) form.value.treatmentStage = info.treatmentStage
   if (info.consentPhotos?.length) {
     consentPages.value = [...info.consentPhotos]
     docs.value.find(d => d.key === 'consent')!.uploaded = true
@@ -69,7 +93,7 @@ async function runOcr(type: string, filePath: string) {
   try {
     const res: any = await patientApi.ocr(type, filePath).send()
     const r = res.result || {}
-    if (type === 'idcard') {
+    if (type === 'idcard-front') {
       if (r.name) form.value.name = r.name
       if (r.idCard) form.value.idCard = r.idCard
       if (r.gender) form.value.gender = r.gender
@@ -98,6 +122,11 @@ async function onGetPhoneNumber(e: any) {
   }
 }
 
+function authorizeSpecialist() {
+  patientStore.update({ specialistAuthorized: true })
+  toast.success('已授权专员协助提交资料')
+}
+
 function openViewer(images: string[], index = 0) {
   viewerImages.value = images
   viewerIndex.value = index
@@ -122,9 +151,10 @@ async function handleSubmit() {
 
     patientStore.update({
       ...form.value,
-      ocrIdCard: docs.value[0].uploaded,
-      ocrDiagnosis: docs.value[1].uploaded,
-      ocrPrescription: docs.value[2].uploaded,
+      ocrIdCard: !!docs.value.find(d => d.key === 'idcard-front')?.uploaded,
+      ocrIdCardBack: !!docs.value.find(d => d.key === 'idcard-back')?.uploaded,
+      ocrDiagnosis: !!docs.value.find(d => d.key === 'diagnosis')?.uploaded,
+      ocrPrescription: !!docs.value.find(d => d.key === 'prescription')?.uploaded,
       ocrConsent: consentPages.value.length > 0,
       consentPhotos: consentPages.value,
       consentStatus: nextStatus as any,
@@ -150,6 +180,17 @@ async function handleSubmit() {
         <text class="block text-3.5 font-bold text-blue-600">AI 辅助识别</text>
         <text class="text-3 text-blue-400">拍照上传资料，系统自动识别并填充信息</text>
       </view>
+    </view>
+
+    <view v-if="!patientStore.info.specialistAuthorized" class="mx-4 mb-4 bg-white rounded-3 p-4 flex items-center justify-between shadow-sm border border-blue-50">
+      <view class="flex items-start gap-3 flex-1 pr-3">
+        <view class="w-10 h-10 rounded-3 bg-blue-50 flex items-center justify-center text-5">💡</view>
+        <view>
+          <text class="block text-3.5 font-bold text-gray-800">可授权专员协助提交</text>
+          <text class="text-3 text-gray-400 leading-relaxed">授权后项目专员可协助您补充建档材料</text>
+        </view>
+      </view>
+      <wd-button size="small" @click="authorizeSpecialist">授权专员</wd-button>
     </view>
 
     <view class="mx-4 mb-4">
@@ -257,6 +298,42 @@ async function handleSubmit() {
           <text class="w-22 text-3.5 text-gray-500 flex-shrink-0"><text class="text-red-500">*</text>手机号</text>
           <wd-input v-if="phoneAuthorized" v-model="form.phone" :border="false" custom-class="flex-1 text-right" />
           <button v-else open-type="getPhoneNumber" @getphonenumber="onGetPhoneNumber" class="flex-1 text-right text-3.5 text-blue-500 bg-transparent border-none p-0 m-0">获取手机号</button>
+        </view>
+      </view>
+      <view class="bg-white rounded-3 p-4 mb-3">
+        <text class="block text-3.5 font-bold text-gray-800 mb-3">随访设置</text>
+        <view class="mb-4">
+          <text class="block text-3 text-gray-500 mb-2">随访方式偏好</text>
+          <view class="grid grid-cols-2 gap-3">
+            <view
+              class="rounded-3 border py-3 text-center text-3.2"
+              :class="form.followupPreference === 'phone' ? 'border-blue-500 bg-blue-50 text-blue-600 font-bold' : 'border-gray-200 text-gray-500'"
+              @click="form.followupPreference = 'phone'"
+            >
+              电话
+            </view>
+            <view
+              class="rounded-3 border py-3 text-center text-3.2"
+              :class="form.followupPreference === 'wechat' ? 'border-blue-500 bg-blue-50 text-blue-600 font-bold' : 'border-gray-200 text-gray-500'"
+              @click="form.followupPreference = 'wechat'"
+            >
+              微信
+            </view>
+          </view>
+        </view>
+        <view>
+          <text class="block text-3 text-gray-500 mb-2">当前治疗阶段</text>
+          <view class="grid grid-cols-3 gap-3">
+            <view
+              v-for="item in treatmentStages"
+              :key="item"
+              class="rounded-3 border py-3 text-center text-3.2"
+              :class="form.treatmentStage === item ? 'border-blue-500 bg-blue-50 text-blue-600 font-bold' : 'border-gray-200 text-gray-500'"
+              @click="form.treatmentStage = item"
+            >
+              {{ item }}
+            </view>
+          </view>
         </view>
       </view>
       <text class="block text-center text-3 text-gray-400 mb-4">信息仅用于临床管理，已加密存储</text>

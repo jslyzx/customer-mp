@@ -6,7 +6,6 @@ definePage({
   style: { navigationBarTitleText: '意见与投诉' },
 })
 
-const router = useRouter()
 const patientStore = usePatientStore()
 const toast = useGlobalToast()
 
@@ -14,6 +13,7 @@ const selectedObject = ref('')
 const content = ref('')
 const options = ['随访中心', '项目专员', '其他建议']
 const submitting = ref(false)
+const complaints = computed(() => patientStore.info.complaints || [])
 
 async function handleSubmit() {
   if (!selectedObject.value) {
@@ -30,7 +30,8 @@ async function handleSubmit() {
     const data = {
       target: selectedObject.value,
       content: content.value,
-      date: new Date().toLocaleString(),
+      date: formatDate(new Date()),
+      reply: '',
     }
     await patientApi.submitComplaint(data).send()
     
@@ -40,7 +41,8 @@ async function handleSubmit() {
     patientStore.update({ complaints })
 
     toast.success('提交成功！我们将尽快为您处理。')
-    setTimeout(() => router.back(), 1500)
+    selectedObject.value = ''
+    content.value = ''
   }
   catch (err) {
     toast.error('提交失败，请重试')
@@ -48,6 +50,14 @@ async function handleSubmit() {
   finally {
     submitting.value = false
   }
+}
+
+function formatDate(date: Date) {
+  const month = `${date.getMonth() + 1}`.padStart(2, '0')
+  const day = `${date.getDate()}`.padStart(2, '0')
+  const hour = `${date.getHours()}`.padStart(2, '0')
+  const minute = `${date.getMinutes()}`.padStart(2, '0')
+  return `${date.getFullYear()}-${month}-${day} ${hour}:${minute}`
 }
 </script>
 
@@ -97,6 +107,27 @@ async function handleSubmit() {
     <view class="mx-4 px-2">
       <wd-button block size="large" :loading="submitting" @click="handleSubmit">提交投诉</wd-button>
       <text class="block text-center text-3 text-gray-400 mt-5">* 项目组将在 1-3 个工作日内给予回复</text>
+    </view>
+
+    <view class="mx-4 mt-8">
+      <text class="block text-3 text-gray-400 font-bold mb-3 tracking-widest px-1">历史投诉</text>
+      <view v-if="complaints.length === 0" class="bg-white rounded-3 p-6 text-center shadow-sm">
+        <text class="block text-7 mb-2">📝</text>
+        <text class="text-3.5 text-gray-400">暂无投诉记录</text>
+      </view>
+      <view v-else class="space-y-3">
+        <view v-for="item in complaints" :key="item.date" class="bg-white rounded-3 p-4 shadow-sm">
+          <view class="flex items-center justify-between mb-2">
+            <text class="text-3.5 font-bold text-gray-800">投诉对象：{{ item.target }}</text>
+            <text class="text-2.8 px-2 py-0.5 rounded-full" :class="item.reply ? 'bg-green-50 text-green-600' : 'bg-orange-50 text-orange-500'">
+              {{ item.reply ? '已回复' : '处理中' }}
+            </text>
+          </view>
+          <text class="block text-3.2 text-gray-600 leading-relaxed">{{ item.content }}</text>
+          <text v-if="item.reply" class="block text-3.2 text-blue-600 bg-blue-50 rounded-2 p-3 mt-3">{{ item.reply }}</text>
+          <text class="block text-2.8 text-gray-300 mt-3">{{ item.date }}</text>
+        </view>
+      </view>
     </view>
   </view>
 </template>

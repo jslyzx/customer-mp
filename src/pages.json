@@ -133,7 +133,6 @@
         "navigationBarTitleText": "智能建档"
       }
     },
-    // #ifdef H5
     {
       "path": "pages/complaint/index",
       "type": "page",
@@ -142,8 +141,6 @@
         "navigationBarTitleText": "意见与投诉"
       }
     },
-    // #endif
-    // #ifdef H5
     {
       "path": "pages/plans/index",
       "type": "page",
@@ -154,8 +151,6 @@
         "navigationBarTextStyle": "white"
       }
     },
-    // #endif
-    // #ifdef H5
     {
       "path": "pages/report-status/index",
       "type": "page",
@@ -172,8 +167,6 @@
         "navigationBarTitleText": "资料上传"
       }
     },
-    // #endif
-    // #ifdef H5
     {
       "path": "pages/report-symptoms/index",
       "type": "page",
@@ -182,8 +175,6 @@
         "navigationBarTitleText": "不适症状上报"
       }
     },
-    // #endif
-    // #ifdef H5
     {
       "path": "pages/satisfaction/index",
       "type": "page",
@@ -192,8 +183,8 @@
         "navigationBarTitleText": "服务评价"
       }
     }
-    // #endif
   ],
+  "subPackages": [],
   "tabBar": {
     "custom": true,
     "customize": true,

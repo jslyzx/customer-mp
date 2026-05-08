@@ -11,7 +11,7 @@ const info = computed(() => patientStore.info)
 
 const maskedPhone = computed(() => {
   const p = info.value.phone || ''
-  return p.length === 11 ? p.slice(0, 3) + '****' + p.slice(7) : p || '未绑定'
+  return p.length === 11 ? `${p.slice(0, 3)}****${p.slice(7)}` : p || '未绑定'
 })
 
 const notifyFollowup = ref(true)
@@ -33,7 +33,8 @@ function handleLogout() {
 const isExitReviewing = computed(() => info.value.consentStatus === 'withdraw_reviewing')
 
 function handleExitProject() {
-  if (isExitReviewing.value) return
+  if (isExitReviewing.value)
+    return
 
   dialog.confirm({
     title: '退出管理项目',
@@ -81,7 +82,7 @@ function handleExitProject() {
 
 <template>
   <view class="min-h-screen bg-gray-50">
-    <view class="mx-4 mt-4 mb-4">
+    <view class="mx-4 mb-4 mt-4">
       <wd-cell-group border custom-class="rounded-3! overflow-hidden shadow-sm">
         <wd-cell title="手机号" :value="maskedPhone" />
         <wd-cell title="实名认证">
@@ -117,7 +118,9 @@ function handleExitProject() {
         <wd-cell :is-link="!isExitReviewing" :value="isExitReviewing ? '申请审核中' : ''" @click="handleExitProject">
           <template #title>
             <view class="flex items-center gap-2">
-              <text :class="isExitReviewing ? 'text-gray-400' : ''">退出管理项目</text>
+              <text :class="isExitReviewing ? 'text-gray-400' : ''">
+                退出管理项目
+              </text>
               <wd-badge v-if="isExitReviewing" type="warning" content="审核中" />
             </view>
           </template>
@@ -126,12 +129,18 @@ function handleExitProject() {
     </view>
 
     <view class="mx-4 mb-4">
-      <wd-button type="error" block plain @click="handleLogout">退出登录</wd-button>
+      <wd-button type="danger" plain block @click="handleLogout">
+        退出登录
+      </wd-button>
     </view>
 
-    <view class="text-center py-4">
-      <text class="text-3 text-gray-400">君实生物患者管理项目 v1.0.4</text>
-      <text class="block text-2.8 text-gray-300 mt-1">始终守护您的生命健康</text>
+    <view class="py-4 text-center">
+      <text class="text-3 text-gray-400">
+        君实生物患者管理项目 v1.0.4
+      </text>
+      <text class="mt-1 block text-2.8 text-gray-300">
+        始终守护您的生命健康
+      </text>
     </view>
   </view>
 </template>

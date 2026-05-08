@@ -49,6 +49,7 @@ export interface PatientInfo {
   followUpPlan?: {
     medication: string
     tasks: any[]
+    recommendations?: any[]
   }
   favorites?: number[]
 }
@@ -112,15 +113,17 @@ export const usePatientStore = defineStore('patient', () => {
     let progress = 0
     if (i.ocrIdCard)
       progress += 25
+    if (i.ocrIdCardBack)
+      progress += 25
     if (i.ocrDiagnosis)
       progress += 25
-    
+
     if (hasConsent)
-      progress += 50
+      progress += 25
     else if (isReviewing)
-      progress += 40
+      progress += 20
     else if (i.consentStatus === 'uploaded')
-      progress += 20 // 已上传但未触发审核
+      progress += 10 // 已上传但未触发审核
 
     return {
       hasConsent,

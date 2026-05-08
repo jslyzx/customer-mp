@@ -5,7 +5,6 @@ import UniHelperLayouts from '@uni-helper/vite-plugin-uni-layouts'
 import UniHelperManifest from '@uni-helper/vite-plugin-uni-manifest'
 import UniHelperPages from '@uni-helper/vite-plugin-uni-pages'
 import Optimization from '@uni-ku/bundle-optimizer'
-import UniKuRoot from '@uni-ku/root'
 import UnoCSS from 'unocss/vite'
 import AutoImport from 'unplugin-auto-import/vite'
 import { defineConfig } from 'vite'
@@ -46,7 +45,6 @@ export default defineConfig({
       dirs: ['src/components'],
       directoryAsNamespace: true,
     }),
-    UniKuRoot(),
     Uni(),
     Optimization({
       enable: isMpWeixin,

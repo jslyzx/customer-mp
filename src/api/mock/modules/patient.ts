@@ -30,6 +30,8 @@ const messages = [
 
 const ocrResults: Record<string, any> = {
   idcard: { name: '林建国', idCard: '310115199203151234', gender: '男', birthDate: '1992-03-15' },
+  'idcard-front': { name: '林建国', idCard: '310115199203151234', gender: '男', birthDate: '1992-03-15' },
+  'idcard-back': { validUntil: '2036-03-15' },
   diagnosis: { disease: '非小细胞肺癌', stage: 'III期', hospital: '上海交通大学附属瑞金医院' },
   prescription: { medication: '替雷利珠单抗', dosage: '200mg Q3W', prescDate: '2024-04-10' },
   consent: { signDate: '2024-04-15', status: '已签署' },
