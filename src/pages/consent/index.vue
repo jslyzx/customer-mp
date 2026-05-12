@@ -101,56 +101,6 @@ async function handleSubmit() {
   }
 }
 
-function handleWithdraw() {
-  dialog.confirm({
-    title: '提交撤回申请',
-    msg: '撤回后您将退出本项目管理流程，确定要提交撤回申请吗？',
-    confirmButtonText: '下一步',
-    cancelButtonText: '点错了',
-    async success() {
-      // 使用小程序自带的输入框获取理由
-      uni.showModal({
-        title: '撤回理由',
-        placeholderText: '请输入撤回知情同意的理由',
-        editable: true,
-        async success(res) {
-          if (res.confirm) {
-            const reason = res.content || ''
-            if (!reason.trim()) {
-              toast.error('请输入理由')
-              return
-            }
-
-            submitting.value = true
-            try {
-              await patientApi.withdrawConsent({ reason }).send()
-
-              patientStore.update({
-                consentStatus: 'withdraw_reviewing',
-                consentWithdrawReason: reason,
-              })
-
-              dialog.alert({
-                title: '提交成功',
-                msg: '您的请求已收到，请等待专员与您联系',
-                confirmButtonText: '好的',
-                success() {
-                  router.replaceAll({ name: 'home' })
-                },
-              })
-            }
-            catch {
-              toast.error('提交失败，请重试')
-            }
-            finally {
-              submitting.value = false
-            }
-          }
-        },
-      })
-    },
-  })
-}
 </script>
 
 <template>
@@ -183,15 +133,6 @@ function handleWithdraw() {
             <image :src="photo" class="h-full w-full" mode="aspectFill" />
           </view>
         </view>
-      </view>
-
-      <view class="mx-6">
-        <wd-button plain block type="danger" @click="handleWithdraw">
-          撤回知情同意
-        </wd-button>
-        <text class="mt-4 block px-5 text-center text-3 text-gray-400 leading-relaxed">
-          撤回知情同意后，您的个人病历及随访数据将被停止更新
-        </text>
       </view>
     </view>
 

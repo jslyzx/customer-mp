@@ -98,17 +98,6 @@ function handleExitProject() {
 
     <view class="mx-4 mb-4">
       <wd-cell-group border custom-class="rounded-3! overflow-hidden shadow-sm">
-        <wd-cell title="随访强提醒">
-          <wd-switch v-model="notifyFollowup" size="18px" />
-        </wd-cell>
-        <wd-cell title="教育内容更新推送">
-          <wd-switch v-model="notifyEducation" size="18px" />
-        </wd-cell>
-      </wd-cell-group>
-    </view>
-
-    <view class="mx-4 mb-4">
-      <wd-cell-group border custom-class="rounded-3! overflow-hidden shadow-sm">
         <wd-cell title="相关协议" is-link @click="router.push({ name: 'agreements' })" />
       </wd-cell-group>
     </view>
